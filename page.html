@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NE555 D級アンプ回路図</title>
+<meta name="claude:search" content="NE555（TLC555）でPWMを作り、ゲートドライバIR2104とMOSFETでスピーカーを駆動するD級アンプの回路図。フルブリッジ（BTL）版、ハーフブリッジ版、参考記事のトランジスタ出力版の3枚の回路図に、部品表、出力の目安、動作の流れ、参考記事の回路との違い、製作時の注意を添えた技術資料。白い紙に描いた回路図をスクロールで見られる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#4a5560,#a9b6be);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#c9d5db,#2c3d47);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-top:6px solid var(--red);padding:28px 0 8px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-size:13px;padding:2px 10px;margin-bottom:14px}
+h1{font:600 clamp(30px,4.6vw,48px)/1.12 "Source Serif 4","Noto Sans JP",serif;margin:0 0 12px}
+h1 span{font-family:"Noto Sans JP",sans-serif;font-weight:700}
+h2{font:700 24px/1.3 "Noto Sans JP",sans-serif;margin:0 0 10px}
+h3{font-size:17px;margin:22px 0 6px}
+.lead{max-width:68ch;color:var(--mute);margin:0 0 18px;font-size:17px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 18px;border-bottom:1px solid var(--rule)}
+nav a{color:var(--slate);text-decoration:none;border:1px solid var(--rule);padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--slate)}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+figure{margin:0}
+.paper{background:#fff;color:#111;border:1px solid var(--rule);padding:12px}
+.paper .sch{display:block;width:100%;min-width:960px;height:auto}
+.sch path{stroke-linejoin:round;stroke-linecap:butt}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px;max-width:80ch}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.bars{display:grid;gap:10px;margin:8px 0 4px;max-width:760px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;background:var(--slate)}
+.bar.hi i{background:var(--red)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
+.card{background:var(--panel);padding:16px 18px}
+.card h3{margin-top:0}
+.card p{margin:0;font-size:15px}
+ol.steps{padding-left:1.4em;margin:6px 0;max-width:72ch}
+ol.steps li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+ul.warn{margin:6px 0;padding-left:1.2em;max-width:76ch}
+ul.warn li{margin:8px 0}
+.mark{color:var(--red);font-weight:700}
+footer{padding:24px 0 40px;color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:8em minmax(0,1fr) 4em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="tab">回路図</div>
+<h1>NE555 D級アンプ <span>MOSFET駆動版</span></h1>
+<p class="lead">555は約100kHzのPWMを作るだけにして、スピーカーはゲートドライバIR2104とパワーMOSFETで駆動します。参考記事のトランジスタ出力の回路（約0.1W）に比べて、12V電源でもハーフブリッジで約2W、フルブリッジで約9Wまで出せます。</p>
+<nav class="scroll">
+<a href="#full">フルブリッジ回路図</a><a href="#half">ハーフブリッジ回路図</a><a href="#article">参考記事の回路</a><a href="#how">動作の流れ</a><a href="#parts">部品表</a><a href="#ref">参考記事との違い</a><a href="#notes">製作の注意</a>
+</nav>
+</header>
+
+<section id="full">
+<h2>フルブリッジ（BTL）版：おすすめ</h2>
+<p class="lead">2組のハーフブリッジを正相と反転のPWMで逆向きに動かし、スピーカーの両端を交互に+12VとGNDに振ります。スピーカーにかかる電圧振幅が2倍になるので、出力はハーフブリッジの4倍です。</p>
+<figure>
+<div class="paper scroll">{{FULL}}</div>
+<figcaption>TLC555のPWMをU2にそのまま入れ、Q5で反転したPWMをU3に入れる。OUT AとOUT Bは静止時どちらも6Vなので、直流カットのコンデンサは要らない。</figcaption>
+</figure>
+<p class="hint">画面が狭いときは図を横にスクロールしてください。線が交差していて黒丸がない所はつながっていません（C_BとHOの線など）。</p>
+</section>
+
+<section id="half">
+<h2>ハーフブリッジ版：部品が少ない</h2>
+<p class="lead">MOSFET 2個の1組だけでスピーカーを駆動します。出力の中心が6Vになるので、スピーカーとの間に大容量のコンデンサ（C6）を入れて直流を止めます。</p>
+<figure>
+<div class="paper scroll">{{HALF}}</div>
+<figcaption>MOSFETの中点（スイッチ節点）からL1とC5のローパスフィルタで100kHzのキャリアを落とし、C6で直流を切ってスピーカーへ出す。</figcaption>
+</figure>
+</section>
+
+<section id="article">
+<h2>参考記事の回路：部品が一番少ない（約0.1W）</h2>
+<p class="lead">参考記事の回路をそのまま描き直したものです。555ひとつで発振とPWM変調を兼ね、トランジスタ2個のプッシュプルで22Ωの負荷を駆動します。12V電源を抵抗とコンデンサで分けて±6Vとして使います。</p>
+<figure>
+<div class="paper scroll">{{ARTICLE}}</div>
+<figcaption>THR（6番ピン）は+6Vに固定され、TRIG（2番ピン）の電圧がCVの半分を横切るたびに出力が反転する。発振はR3・R4・C3と555の応答速度で決まり、記事のシミュレーションでは約1MHz。</figcaption>
+</figure>
+<div class="grid">
+<div class="card"><h3>出力は約0.1W</h3><p>エミッタの振幅±4.5VがR6（20Ω）と負荷（22Ω）で分圧されるので、負荷にかかるのは最大で約2.4Vです。22Ωで0.13W、実際は0.1W程度と見込んでください。</p></div>
+<div class="card"><h3>高音が落ちる</h3><p>R6とC5のRCフィルタは、負荷と合わせて約3kHzで高音を削ります。1MHzのキャリアは十分に落ちますが、音はこもり気味になります。</p></div>
+<div class="card"><h3>実機は未検証</h3><p>記事はシミュレーションまでで、データシートの上限160kHzを超える1MHzで動かしています。うまく発振しないときは、記事のとおりC3・R3・R4を調整します。</p></div>
+</div>
+<h3>部品表（参考記事の回路）</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>記号</th><th>部品</th><th>値・型番</th><th>メモ</th></tr></thead>
+<tbody>
+<tr><td>U1</td><td>タイマIC</td><td>NE555</td><td>発振とPWM変調</td></tr>
+<tr><td>Q1</td><td>NPNトランジスタ</td><td>BC547B（余裕を見るならBD139）</td><td>出力の上側</td></tr>
+<tr><td>Q2</td><td>PNPトランジスタ</td><td>BC557B（余裕を見るならBD140）</td><td>出力の下側</td></tr>
+<tr><td>R1, R2</td><td>抵抗</td><td>2kΩ</td><td>電源の中点を作る</td></tr>
+<tr><td>R3, R4</td><td>抵抗</td><td>20kΩ</td><td>発振</td></tr>
+<tr><td>R5</td><td>抵抗</td><td>10kΩ</td><td>555出力のプルダウン</td></tr>
+<tr><td>R6</td><td>抵抗</td><td>20Ω 1/2W</td><td>RCフィルタ。電流が流れるので1/2W以上</td></tr>
+<tr><td>C1, C2</td><td>電解</td><td>1000µF 16V</td><td>電源の中点を支える</td></tr>
+<tr><td>C3</td><td>フィルムまたはセラミック</td><td>22nF</td><td>発振</td></tr>
+<tr><td>C4</td><td>電解</td><td>220µF 16V</td><td>直流カット</td></tr>
+<tr><td>C5</td><td>フィルム</td><td>4.7µF</td><td>RCフィルタ</td></tr>
+<tr><td>負荷</td><td>スピーカー</td><td>記事では22Ω（8Ωでも音量はほぼ同じ）</td><td>ピーク電流は22Ωで約110mA、8Ωで約160mA。BC547B／BC557Bの最大定格100mAを超えるので、Q1・Q2はBD139／BD140にするのが安全</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hint">記事のシミュレーションでは、信号源をCV（5番ピン）とGND（中点）の間に直接つないでいます。スマホなどをつなぐ場合も、信号源の基準を電源の中点（GND）にそろえてください。</p>
+</section>
+
+<section id="how">
+<h2>12V電源での出力の目安</h2>
+<div class="bars">
+<div class="bar"><span>参考記事の回路・22Ω</span><i style="width:1%"></i><b>0.13W</b></div>
+<div class="bar"><span>ハーフ・8Ω</span><i style="width:12.5%"></i><b>2.2W</b></div>
+<div class="bar"><span>ハーフ・4Ω</span><i style="width:25%"></i><b>4.5W</b></div>
+<div class="bar hi"><span>フル・8Ω</span><i style="width:50%"></i><b>9W</b></div>
+<div class="bar hi"><span>フル・4Ω</span><i style="width:100%"></i><b>18W</b></div>
+</div>
+<p class="hint">正弦波で歪み始める直前の理論値。実際はMOSFETや配線、コイルの損失でこの7〜8割になります。フルブリッジで4Ωを使う場合はフィルタを10µH＋1.5µFに替えてください。</p>
+
+<h2 style="margin-top:30px">動作の流れ</h2>
+<ol class="steps">
+<li><b>PWM発振（U1）</b>：R1とC1で約100kHz（f ≈ 1 / (1.39 × R1 × C1)）、デューティ約50%の方形波を作る。3番ピンの出力でC1を充放電するので、デューティが50%付近にそろう。</li>
+<li><b>音声で変調</b>：音声をVR1、C2、R2を通して5番ピン（CV）に入れる。CVの電圧で比較のしきい値が上下し、パルス幅が音声に合わせて変わる。</li>
+<li><b>ゲート駆動（U2・U3）</b>：IR2104がPWMを受けて、上下のMOSFETを交互にオンにする。内部に約0.5µsのデッドタイムがあり、上下が同時にオンになって電源がショートするのを防ぐ。上側MOSFETのゲート電圧はD1とC_Bのブートストラップで作る。</li>
+<li><b>復調（LCフィルタ）</b>：スイッチ節点の方形波からLとCで100kHzの成分を落とし、平均電圧、つまり音声だけをスピーカーに出す。遮断周波数は約40kHz。</li>
+</ol>
+</section>
+
+<section id="parts">
+<h2>部品表</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>記号</th><th>部品</th><th>値・型番</th><th>ハーフ</th><th>フル</th><th>メモ</th></tr></thead>
+<tbody>
+<tr><td>U1</td><td>タイマIC</td><td>TLC555（NE555でも可）</td><td class="n">1</td><td class="n">1</td><td>CMOS版は出力がVCCまで振れ、100kHzでも波形がきれい</td></tr>
+<tr><td>U2, U3</td><td>ハーフブリッジドライバ</td><td>IR2104</td><td class="n">1</td><td class="n">2</td><td>VCCは10〜20V。デッドタイム内蔵</td></tr>
+<tr><td>Q1〜Q4</td><td>Nch MOSFET</td><td>IRFZ44N</td><td class="n">2</td><td class="n">4</td><td>55V、17.5mΩ。小さな放熱板を付ける</td></tr>
+<tr><td>Q5</td><td>NPNトランジスタ</td><td>2SC1815（2N3904でも可）</td><td class="n">–</td><td class="n">1</td><td>B側用のPWM反転</td></tr>
+<tr><td>D1, D2</td><td>高速ダイオード</td><td>UF4007</td><td class="n">1</td><td class="n">2</td><td>ブートストラップ用。1N4007は遅すぎて不可</td></tr>
+<tr><td>R1</td><td>抵抗</td><td>6.8kΩ</td><td class="n">1</td><td class="n">1</td><td>発振周波数を決める</td></tr>
+<tr><td>R2</td><td>抵抗</td><td>10kΩ</td><td class="n">1</td><td class="n">1</td><td>音声の入力抵抗</td></tr>
+<tr><td>ゲート抵抗</td><td>抵抗</td><td>10Ω</td><td class="n">2</td><td class="n">4</td><td>リンギングを抑える</td></tr>
+<tr><td>Q5周り</td><td>抵抗</td><td>10kΩ、4.7kΩ</td><td class="n">–</td><td class="n">各1</td><td>ベース抵抗とプルアップ</td></tr>
+<tr><td>VR1</td><td>可変抵抗</td><td>10kΩ（Aカーブ）</td><td class="n">1</td><td class="n">1</td><td>音量</td></tr>
+<tr><td>C1</td><td>フィルムまたはC0G</td><td>1nF</td><td class="n">1</td><td class="n">1</td><td>温度で周波数がずれにくいもの</td></tr>
+<tr><td>C2</td><td>電解</td><td>1µF</td><td class="n">1</td><td class="n">1</td><td>入力の直流カット</td></tr>
+<tr><td>C3, 0.1µF</td><td>積層セラミック</td><td>0.1µF</td><td class="n">2</td><td class="n">2</td><td>U1とMOSFETの電源のそば</td></tr>
+<tr><td>C4</td><td>電解</td><td>100µF 25V</td><td class="n">1</td><td class="n">1</td><td>U1の電源</td></tr>
+<tr><td>C_B, 1µF</td><td>積層セラミック</td><td>1µF 25V</td><td class="n">2</td><td class="n">4</td><td>ブートストラップとIR2104の電源</td></tr>
+<tr><td>C_bulk</td><td>電解（低ESR）</td><td>470µF 25V</td><td class="n">1</td><td class="n">1</td><td>MOSFETのドレインのすぐそば</td></tr>
+<tr><td>L1, L2</td><td>トロイダルコイル</td><td>ハーフ33µH／フル22µH</td><td class="n">1</td><td class="n">2</td><td>定格3A以上、直流抵抗が小さいもの</td></tr>
+<tr><td>C5, C7</td><td>フィルム</td><td>ハーフ0.47µF／フル0.68µF</td><td class="n">1</td><td class="n">2</td><td>セラミックより歪みが少ない</td></tr>
+<tr><td>C6</td><td>電解</td><td>2200µF 25V</td><td class="n">1</td><td class="n">–</td><td>ハーフのみ。直流カット</td></tr>
+<tr><td>SP</td><td>スピーカー</td><td>8Ω（4Ωも可）</td><td class="n">1</td><td class="n">1</td><td>耐入力10W以上</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="ref">
+<h2>参考記事の回路との違い</h2>
+<p class="lead">参考記事（pooq.biz「NE555でd級アンプを作る ‒ 設計・シミュレーション」）も、5番ピン（CV）に音声を入れてPWM変調する方式です。PWMの作り方は同じで、音を大きくするために出力段とフィルタを作り直しました。</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>項目</th><th>参考記事</th><th>この設計</th></tr></thead>
+<tbody>
+<tr><td>電源</td><td>12V。R1・R2（2kΩ）とC1・C2（1000µF）で中点を作り、±6Vとして使う</td><td>12V単電源。ハーフ版はC6で直流をカットし、フル版はカット不要</td></tr>
+<tr><td>PWM周波数</td><td>約1MHz（記事中でも、データシートの上限160kHzを超えると注記）</td><td>約100kHz。上限内に収まる</td></tr>
+<tr><td>発振部品</td><td>R3・R4 20kΩ、C3 22nF、DISピンを使う</td><td>R1 6.8kΩ、C1 1nF。3番ピンから帰還してデューティ約50%</td></tr>
+<tr><td>出力段</td><td>BC547B／BC557Bのエミッタフォロワ（B級）。555の3番ピンでベースを直接駆動し、R5 10kΩは−6Vへのプルダウン</td><td>IR2104＋IRFZ44N。MOSFETを完全にオン・オフする</td></tr>
+<tr><td>フィルタ</td><td>R6 20Ω＋C5 4.7µFのRC</td><td>LC（22〜33µH＋0.47〜0.68µF）</td></tr>
+<tr><td>負荷</td><td>22Ω</td><td>8Ω（4Ωも可）</td></tr>
+<tr><td>出力</td><td>シミュレーションで振幅約0.1V（約0.2mW）。目いっぱい変調しても0.13W程度</td><td>12Vで2〜18W（理論値）</td></tr>
+</tbody>
+</table>
+</div>
+<h3>記事の回路で音が小さい理由</h3>
+<ul class="warn">
+<li><span class="mark">出力の振れ幅</span>：555の出力は電源いっぱいまで振れず、さらにトランジスタのVbe（約0.7V）が引かれるので、エミッタの振幅は±4.5V程度です。</li>
+<li><span class="mark">RCフィルタの20Ω</span>：スピーカー（22Ω）と直列に入るので、出力電圧の半分近くをこの抵抗が熱にしてしまいます。LCフィルタならほとんど損失がありません。</li>
+<li><span class="mark">1MHzのPWM</span>：555とバイポーラトランジスタには速すぎて、実機では波形がなまり、損失と歪みが増えます。記事でもブレッドボードでの検証は今後の課題とされています。</li>
+</ul>
+</section>
+
+<section id="notes">
+<h2>製作の注意</h2>
+<div class="grid">
+<div class="card"><h3>スピーカーをGNDにつながない</h3><p>フルブリッジではスピーカーの両端がどちらも6Vを中心に振れます。片側をGNDやほかの機器のGNDにつなぐと、MOSFETがショート状態になります。</p></div>
+<div class="card"><h3>最初は電流制限をかける</h3><p>初めて電源を入れるときは、安定化電源の電流制限を0.3A程度にして、無音で電流が増えないことを確かめてから上げてください。</p></div>
+<div class="card"><h3>大電流の配線は太く短く</h3><p>C_bulk、MOSFET、GNDのループを小さくし、U1やIR2104のGNDはC_bulkのマイナス側に1点でつなぎます。ノイズと発熱がかなり減ります。</p></div>
+</div>
+<ul class="warn">
+<li><span class="mark">24Vで使うとき</span>：MOSFETとC_bulkは24Vにつなげますが、IR2104のVCC（10〜20V）と555は12Vにしてください（7812で作る）。コンデンサの耐圧は35V以上にします。</li>
+<li><span class="mark">入力レベル</span>：スマホやPCのライン出力（1V前後）を想定しています。大きすぎると音が割れるので、VR1で絞って使ってください。</li>
+<li><span class="mark">電源オン時のポップ音</span>：ハーフブリッジではC6の充電で「ボッ」と鳴ります。気になる場合はスピーカーを遅れてつなぐリレーを追加します。</li>
+<li><span class="mark">NE555を使う場合</span>：バイポーラ版は出力のHighがVCCより1.5Vほど低いので、デューティが50%から少しずれます。動作はしますが、TLC555やLMC555のほうがきれいです。</li>
+<li><span class="mark">シミュレーション前の設計</span>：この部品値は一般的な設計式から決めたもので、実機やシミュレーションでの確認はまだです。</li>
+</ul>
+</section>
+
+<footer>参考：pooq.biz「NE555でd級アンプを作る ‒ 設計・シミュレーション」（2024年1月12日）。PWM変調の方式を引き継ぎ、出力段をMOSFETのブリッジに置き換えた設計です。</footer>
+</div>
+</body>
+</html>
