@@ -10,6 +10,7 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <div class="tab">回路集</div>
 <h1>NE555で作るD級アンプ 4種類</h1>
 <p class="lead">どれもNE555でPWMを作り、スイッチングでスピーカーを鳴らすD級アンプです。違いはPWMの作り方と出力段です。作りたいものに合わせて選んでください。</p>
+<p class="zbox"><b>ずんだもんと学ぶ解説</b>（会話で読める・模型を動かせる）：<a href="zunda_reference.html">記事の回路</a><a href="zunda_hifi.html">高音質版</a><a href="zunda_half.html">ハーフブリッジ</a><a href="zunda_full.html">フルブリッジ</a></p>
 </header>
 <section>
 <h2>4種類の比較（12V電源）</h2>

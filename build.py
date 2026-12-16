@@ -20,6 +20,7 @@ PAGES = [
     ('hifi.html', '高音質（帰還付き）'),
     ('half.html', 'ハーフブリッジ'),
     ('full.html', 'フルブリッジ'),
+    ('zunda_reference.html', 'ずんだもん解説'),
 ]
 
 
@@ -100,4 +101,4 @@ from pages import build_all  # noqa: E402  (page bodies live in pages.py)
 
 build_all(page, svg, raw, placement, parts, simv, SIM)
 import zunda  # noqa: E402
-print('built', [p for p, _ in PAGES] + zunda.build(svg, raw, SIM))
+print('built', list(dict.fromkeys([p for p, _ in PAGES] + zunda.build(svg, raw, SIM))))
