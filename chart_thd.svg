@@ -1,0 +1,44 @@
+<svg viewBox="0 0 560 340" role="img" aria-label="出力と歪み率のグラフ。高音質版は同じ出力で参考記事の回路より歪み率が1桁以上低い" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP,Yu Gothic,sans-serif">
+<rect width="560" height="340" fill="#fff"/>
+<line x1="62" y1="294.0" x2="410" y2="294.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="298.0" font-size="12" text-anchor="end" fill="#666666">0.01</text>
+<line x1="62" y1="224.5" x2="410" y2="224.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="228.5" font-size="12" text-anchor="end" fill="#666666">0.1</text>
+<line x1="62" y1="155.0" x2="410" y2="155.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="159.0" font-size="12" text-anchor="end" fill="#666666">1</text>
+<line x1="62" y1="85.5" x2="410" y2="85.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="89.5" font-size="12" text-anchor="end" fill="#666666">10</text>
+<line x1="62" y1="16.0" x2="410" y2="16.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="20.0" font-size="12" text-anchor="end" fill="#666666">100</text>
+<line x1="62.0" y1="294" x2="62.0" y2="298" stroke="#666666"/>
+<text x="62.0" y="312" font-size="12" text-anchor="middle" fill="#666666">0.0001</text>
+<line x1="149.0" y1="294" x2="149.0" y2="298" stroke="#666666"/>
+<text x="149.0" y="312" font-size="12" text-anchor="middle" fill="#666666">0.001</text>
+<line x1="236.0" y1="294" x2="236.0" y2="298" stroke="#666666"/>
+<text x="236.0" y="312" font-size="12" text-anchor="middle" fill="#666666">0.01</text>
+<line x1="323.0" y1="294" x2="323.0" y2="298" stroke="#666666"/>
+<text x="323.0" y="312" font-size="12" text-anchor="middle" fill="#666666">0.1</text>
+<line x1="410.0" y1="294" x2="410.0" y2="298" stroke="#666666"/>
+<text x="410.0" y="312" font-size="12" text-anchor="middle" fill="#666666">1</text>
+<line x1="62" y1="294" x2="410" y2="294" stroke="#666666" stroke-width="1"/>
+<text x="236.0" y="334" font-size="12" text-anchor="middle" fill="#666666">出力（W）</text>
+<text x="14" y="155.0" font-size="12" text-anchor="middle" fill="#666666" transform="rotate(-90 14 155.0)">歪み率 THD（%）</text>
+<path d="M224.1,205.3 L276.5,185.0 L329.1,163.6 L360.9,141.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="224.1" cy="205.3" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：入力0.5V → 0.007W、THD 0.19%</title></circle>
+<circle cx="276.5" cy="185.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：入力1V → 0.029W、THD 0.37%</title></circle>
+<circle cx="329.1" cy="163.6" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：入力2V → 0.118W、THD 0.75%</title></circle>
+<circle cx="360.9" cy="141.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：入力3V → 0.273W、THD 1.56%</title></circle>
+<path d="M157.3,166.0 L226.6,138.0 L279.6,115.8 L311.3,101.0 L335.3,87.2" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="157.3" cy="166.0" r="4.5" fill="#00b894" stroke="#fff" stroke-width="2"><title>記事の改良版（帰還なし）：入力0.2V → 0.001W、THD 0.70%</title></circle>
+<circle cx="226.6" cy="138.0" r="4.5" fill="#00b894" stroke="#fff" stroke-width="2"><title>記事の改良版（帰還なし）：入力0.5V → 0.008W、THD 1.76%</title></circle>
+<circle cx="279.6" cy="115.8" r="4.5" fill="#00b894" stroke="#fff" stroke-width="2"><title>記事の改良版（帰還なし）：入力1V → 0.032W、THD 3.67%</title></circle>
+<circle cx="311.3" cy="101.0" r="4.5" fill="#00b894" stroke="#fff" stroke-width="2"><title>記事の改良版（帰還なし）：入力1.5V → 0.073W、THD 5.99%</title></circle>
+<circle cx="335.3" cy="87.2" r="4.5" fill="#00b894" stroke="#fff" stroke-width="2"><title>記事の改良版（帰還なし）：入力2V → 0.138W、THD 9.47%</title></circle>
+<path d="M128.3,136.6 L198.2,112.1 L251.3,90.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="128.3" cy="136.6" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：入力0.2V → 0.001W、THD 1.84%</title></circle>
+<circle cx="198.2" cy="112.1" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：入力0.5V → 0.004W、THD 4.14%</title></circle>
+<circle cx="251.3" cy="90.8" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：入力1V → 0.015W、THD 8.40%</title></circle>
+<text x="343.3" y="91.2" font-size="12" fill="#191919">記事の改良版（帰還なし）</text>
+<text x="259.3" y="107.2" font-size="12" fill="#191919">参考記事の回路</text>
+<text x="368.9" y="145.5" font-size="12" fill="#191919">高音質版（帰還付き）</text>
+</svg>

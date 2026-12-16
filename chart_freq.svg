@@ -1,0 +1,46 @@
+<svg viewBox="0 0 560 340" role="img" aria-label="周波数特性のグラフ。高音質版は500Hzから20kHzまでほぼ平ら、参考記事の回路は2〜5kHzに山があり低音と高音が下がる" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP,Yu Gothic,sans-serif">
+<rect width="560" height="340" fill="#fff"/>
+<line x1="62" y1="294.0" x2="410" y2="294.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="298.0" font-size="12" text-anchor="end" fill="#666666">-18</text>
+<line x1="62" y1="238.4" x2="410" y2="238.4" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="242.4" font-size="12" text-anchor="end" fill="#666666">-12</text>
+<line x1="62" y1="182.8" x2="410" y2="182.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="186.8" font-size="12" text-anchor="end" fill="#666666">-6</text>
+<line x1="62" y1="127.2" x2="410" y2="127.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="131.2" font-size="12" text-anchor="end" fill="#666666">0</text>
+<line x1="62" y1="71.6" x2="410" y2="71.6" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="75.6" font-size="12" text-anchor="end" fill="#666666">+6</text>
+<line x1="62" y1="16.0" x2="410" y2="16.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="20.0" font-size="12" text-anchor="end" fill="#666666">+12</text>
+<line x1="62.0" y1="294" x2="62.0" y2="298" stroke="#666666"/>
+<text x="62.0" y="312" font-size="12" text-anchor="middle" fill="#666666">500</text>
+<line x1="127.4" y1="294" x2="127.4" y2="298" stroke="#666666"/>
+<text x="127.4" y="312" font-size="12" text-anchor="middle" fill="#666666">1k</text>
+<line x1="192.8" y1="294" x2="192.8" y2="298" stroke="#666666"/>
+<text x="192.8" y="312" font-size="12" text-anchor="middle" fill="#666666">2k</text>
+<line x1="279.2" y1="294" x2="279.2" y2="298" stroke="#666666"/>
+<text x="279.2" y="312" font-size="12" text-anchor="middle" fill="#666666">5k</text>
+<line x1="344.6" y1="294" x2="344.6" y2="298" stroke="#666666"/>
+<text x="344.6" y="312" font-size="12" text-anchor="middle" fill="#666666">10k</text>
+<line x1="410.0" y1="294" x2="410.0" y2="298" stroke="#666666"/>
+<text x="410.0" y="312" font-size="12" text-anchor="middle" fill="#666666">20k</text>
+<line x1="62" y1="294" x2="410" y2="294" stroke="#666666" stroke-width="1"/>
+<text x="236.0" y="334" font-size="12" text-anchor="middle" fill="#666666">周波数（Hz）</text>
+<text x="14" y="155.0" font-size="12" text-anchor="middle" fill="#666666" transform="rotate(-90 14 155.0)">出力（dB、1kHz＝0）</text>
+<path d="M62.0,127.4 L127.4,127.2 L192.8,127.0 L279.2,126.3 L344.6,124.1 L410.0,117.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="62.0" cy="127.4" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：500Hz -0.0dB</title></circle>
+<circle cx="127.4" cy="127.2" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：1000Hz +0.0dB</title></circle>
+<circle cx="192.8" cy="127.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：2000Hz +0.0dB</title></circle>
+<circle cx="279.2" cy="126.3" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：5000Hz +0.1dB</title></circle>
+<circle cx="344.6" cy="124.1" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：10000Hz +0.3dB</title></circle>
+<circle cx="410.0" cy="117.1" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"><title>高音質版（帰還付き）：20000Hz +1.1dB</title></circle>
+<path d="M62.0,172.3 L127.4,127.2 L192.8,79.4 L279.2,80.3 L344.6,126.2 L410.0,179.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="62.0" cy="172.3" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：500Hz -4.9dB</title></circle>
+<circle cx="127.4" cy="127.2" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：1000Hz +0.0dB</title></circle>
+<circle cx="192.8" cy="79.4" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：2000Hz +5.2dB</title></circle>
+<circle cx="279.2" cy="80.3" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：5000Hz +5.1dB</title></circle>
+<circle cx="344.6" cy="126.2" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：10000Hz +0.1dB</title></circle>
+<circle cx="410.0" cy="179.0" r="4.5" fill="#f47230" stroke="#fff" stroke-width="2"><title>参考記事の回路：20000Hz -5.6dB</title></circle>
+<text x="418.0" y="121.1" font-size="12" fill="#191919">高音質版（帰還付き）</text>
+<text x="418.0" y="183.0" font-size="12" fill="#191919">参考記事の回路</text>
+</svg>

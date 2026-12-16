@@ -1,1 +1,3 @@
 __pycache__/
+sim/*_wave.csv
+sim/*.dat

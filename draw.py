@@ -86,7 +86,7 @@ def front_end(d):
     wire(d, (xj, ybot), (xr, ybot))
     xc = xj + 1.2
     dot(d, (xc, ybot))
-    d += elm.Capacitor().at((xc, ybot)).down().length(1.8).label('C1\n1nF', loc='bottom')
+    d += elm.Capacitor().at((xc, ybot)).down().length(1.8).label('C1\n470pF', loc='bottom')
     gnd(d, d.here)
 
     # audio in -> VR1 -> C2 -> R2 -> CV
@@ -360,7 +360,118 @@ def article():
         d.save(f'{OUT}/article.png', dpi=100)
 
 
+def hifi():
+    """Proposed: hysteretic self-oscillating NE555 with feedback from the emitters."""
+    with schemdraw.Drawing(show=False) as d:
+        ic = elm.Ic(pins=[
+            IcPin(name='TRIG', pin='2', side='left'),
+            IcPin(name='THR', pin='6', side='left'),
+            IcPin(name='DIS', pin='7', side='left'),
+            IcPin(name='OUT', pin='3', side='right'),
+            IcPin(name='RST', pin='4', side='top'),
+            IcPin(name='VCC', pin='8', side='top'),
+            IcPin(name='GND', pin='1', side='bot'),
+            IcPin(name='CV', pin='5', side='bot'),
+        ], size=(4.0, 4.2), pinspacing=1.2, label='U1\nNE555', lblsize=12).right().at((0, 0))
+        d += ic
+        d += elm.Line().at(ic.DIS).left(0.5)
+        d += elm.Label().at((ic.DIS[0] - 0.6, ic.DIS[1])).label('NC', loc='left', fontsize=9)
+        # supply
+        top = ic.VCC[1] + 1.0
+        wire(d, ic.RST, (ic.RST[0], top), (ic.VCC[0], top), ic.VCC)
+        dot(d, (ic.VCC[0], top)); vcc(d, (ic.VCC[0], top))
+        x4, x7 = ic.RST[0] - 3.8, ic.RST[0] - 5.6
+        wire(d, (ic.RST[0], top), (x7, top))
+        dot(d, (ic.RST[0], top)); dot(d, (x4, top))
+        d += elm.Capacitor().at((x4, top)).down().length(1.5).label('C4\n0.1µF', loc='bottom')
+        gnd(d, d.here)
+        d += elm.Capacitor(polar=True).at((x7, top)).down().length(1.5).label('C7\n470µF', loc='bottom')
+        gnd(d, d.here)
+        d += elm.Line().at(ic.GND).down(0.6)
+        gnd(d, d.here)
+        d += elm.Line().at(ic.CV).down(0.5)
+        cvn = d.here
+        dot(d, cvn)
+        d += elm.Capacitor().at(cvn).down().length(1.4).label('C3\n10nF', loc='bottom')
+        gnd(d, d.here)
+        wire(d, cvn, (cvn[0] + 1.6, cvn[1]))
+        d += elm.Resistor().at((cvn[0] + 1.6, cvn[1])).down().length(1.4).label('R3\n22kΩ', loc='bottom')
+        gnd(d, d.here)
+        # integrating node X = pins 2 + 6
+        xj = ic.TRIG[0] - 0.9
+        wire(d, ic.THR, (xj, ic.THR[1]))
+        wire(d, ic.TRIG, (xj, ic.TRIG[1]))
+        wire(d, (xj, ic.THR[1]), (xj, ic.TRIG[1]))
+        dot(d, (xj, ic.TRIG[1]))
+        n1 = (xj - 1.6, ic.TRIG[1])
+        wire(d, (xj, ic.TRIG[1]), n1)
+        dot(d, n1)
+        d += elm.Capacitor().at(n1).down().length(1.8).label('C1\n150pF', loc='bottom')
+        gnd(d, d.here)
+        d += elm.Resistor().at(n1).left().length(2.6).label('R2\n47kΩ\n(入力)')
+        d += elm.Capacitor(polar=True).left().length(2.4).label('C2\n1µF')
+        d += elm.Line().left(1.0)
+        tap = d.here
+        pot = elm.Potentiometer().down().anchor('tap').at(tap).label('VR1 10kΩ\n(音量)', loc='top', ofst=0.3)
+        d += pot
+        gnd(d, pot.end)
+        d += elm.Line().at(pot.start).up(0.6)
+        d += elm.Line().left(2.4)
+        d += elm.Dot(open=True).label('音声入力\n(ライン)', loc='left')
+        # push-pull
+        xb = ic.OUT[0] + 2.2
+        wire(d, ic.OUT, (xb, ic.OUT[1]))
+        q1 = elm.BjtNpn(circle=True).right().anchor('base').at((xb, ic.OUT[1] + 1.4))
+        d += q1
+        q2 = elm.BjtPnp(circle=True).right().anchor('base').at((xb, ic.OUT[1] - 1.4))
+        d += q2
+        wire(d, q1.base, q2.base)
+        dot(d, (xb, ic.OUT[1]))
+        d += elm.Label().at((q1.collector[0] + 0.3, q1.base[1] + 0.3)).label('Q1\nBD139', halign='left', fontsize=10)
+        d += elm.Label().at((q2.collector[0] + 0.3, q2.base[1] - 0.3)).label('Q2\nBD140', halign='left', fontsize=10)
+        d += elm.Line().at(q1.collector).up(0.8)
+        vcc(d, d.here)
+        d += elm.Line().at(q2.collector).down(0.8)
+        gq2 = d.here
+        gnd(d, gq2)
+        em = (q1.emitter[0], ic.OUT[1])
+        wire(d, q1.emitter, em, q2.emitter)
+        dot(d, em)
+        e2 = (em[0] + 3.0, em[1])
+        wire(d, em, e2)
+        dot(d, e2)
+        xd = em[0] + 1.7
+        dot(d, (xd, em[1]))
+        d += elm.Diode().at((xd, em[1])).up().length(1.6).label('D1\nSS14', loc='bottom', ofst=0.1)
+        vcc(d, d.here)
+        d += elm.Diode().at((xd, em[1])).down().length(1.6).reverse().label('D2\nSS14', loc='bottom', ofst=0.1)
+        gnd(d, d.here)
+        # feedback R1 from e2 back to X, routed below everything
+        yfb = min(gq2[1], ic.GND[1] - 2.6) - 1.4
+        wire(d, (xj, ic.TRIG[1]), (xj, yfb))
+        d += elm.Resistor().at((xj, yfb)).right().length(3.0).label('R1 22kΩ (帰還)', loc='bottom')
+        wire(d, d.here, (e2[0], yfb), e2)
+        # LC + DC block + speaker
+        d += elm.Inductor2(loops=3).at(e2).right().label('L1\n33µH')
+        f = d.here
+        dot(d, f)
+        d += elm.Capacitor().at(f).down().length(2.2).label('C5\n0.47µF', loc='bottom')
+        gnd(d, d.here)
+        d += elm.Line().at(f).right(0.8)
+        d += elm.Capacitor(polar=True).right().label('C6\n1000µF 16V')
+        d += elm.Line().right(1.2)
+        p = d.here
+        sp = elm.Speaker().right().flip().anchor('in1').at((p[0], p[1] - 1.2)).label('SP 8Ω', loc='bottom', ofst=0.3)
+        d += sp
+        wire(d, p, sp.in1)
+        wire(d, sp.in2, (sp.in2[0], sp.in2[1] - 2.0))
+        gnd(d, (sp.in2[0], sp.in2[1] - 2.0))
+        d.save(f'{OUT}/hifi.svg')
+        d.save(f'{OUT}/hifi.png', dpi=100)
+
+
 if __name__ == '__main__':
     half()
     full()
     article()
+    hifi()
