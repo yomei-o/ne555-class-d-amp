@@ -81,3 +81,4 @@ footer{padding:24px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid
   a{color:#000;text-decoration:none}
   footer{border:0}
 }
+.zlink{margin:8px 0 0;font-weight:700}.zlink a{color:var(--slate)}@media print{.zlink{display:none}}

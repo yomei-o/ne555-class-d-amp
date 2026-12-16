@@ -85,6 +85,7 @@ for kind in ('hys', 'imp', 'art'):
     summary[kind + '_thd_1v'] = one['thd_pct']
     summary[kind + '_p_1v'] = one['p_w']
     summary[kind + '_ripple_1v'] = one.get('ripple_vrms')
+summary['art_p_peak'] = max(r['p_w'] for r in amps('art'))
 summary['hys_thd_3v'] = get('hys_a3.00')['thd_pct']
 summary['hys_p_1pct'] = max(r['p_w'] for r in amps('hys') if r['thd_pct'] < 1)
 chart(series, True, True, (1e-4, 1), (0.01, 100), '出力（W）', '歪み率 THD（%）',

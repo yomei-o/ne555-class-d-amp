@@ -56,6 +56,9 @@ def parts(rows):
             f'<tbody>{body}</tbody></table></div>')
 
 
+ZLINK = {f: f'<p class="zlink"><a href="zunda_{f}">ずんだもんと学ぶ解説ページへ →</a></p>' for f in ('reference.html', 'hifi.html', 'half.html', 'full.html')}
+
+
 def page(fname, title, search, body):
     nav = ''.join(f'<a href="{f}"{" aria-current=\"page\"" if f == fname else ""}>{escape(t)}</a>' for f, t in PAGES)
     html = f'''<!DOCTYPE html>
@@ -73,6 +76,7 @@ def page(fname, title, search, body):
 <body>
 <div class="wrap">
 <nav class="site"><b>NE555 D級アンプ</b>{nav}</nav>
+{ZLINK.get(fname, '')}
 {body}
 <footer>参考：pooq.biz「NE555でd級アンプを作る ‒ 設計・シミュレーション」（2024年1月12日）。部品値は設計式とシミュレーションで決めたもので、実機での確認はまだです。</footer>
 </div>
@@ -95,4 +99,5 @@ def simv(key, fmt='{:.2f}', dflt='—'):
 from pages import build_all  # noqa: E402  (page bodies live in pages.py)
 
 build_all(page, svg, raw, placement, parts, simv, SIM)
-print('built', [p for p, _ in PAGES])
+import zunda  # noqa: E402
+print('built', [p for p, _ in PAGES] + zunda.build(svg, raw, SIM))

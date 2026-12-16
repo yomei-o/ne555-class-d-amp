@@ -22,6 +22,15 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <p class="hint">出力は8Ω（リファレンスは22Ω）でのおおよその最大値。高音質版はシミュレーション、MOSFET版は理論値の目安です。</p>
 </section>
 <section>
+<h2>ずんだもんと学ぶ（会話で読む技術解説）</h2>
+<div class="grid">
+<a class="card amp" href="zunda_reference.html"><span>記事の回路</span><small>PWMのしくみと555の一人二役</small><p>三角波と音声からPWMを作る模型を動かせる。</p></a>
+<a class="card amp" href="zunda_hifi.html"><span>高音質版</span><small>帰還と自励発振</small><p>入力を変えると発振がどう変わるか、模型で見られる。</p></a>
+<a class="card amp" href="zunda_half.html"><span>ハーフブリッジ</span><small>ブートストラップとデッドタイム</small><p>デッドタイムを短くすると何が起きるか試せる。</p></a>
+<a class="card amp" href="zunda_full.html"><span>フルブリッジ</span><small>BTLで4倍になる理由</small><p>電源と負荷を選んで出力を計算できる。</p></a>
+</div>
+</section>
+<section>
 <h2>どれを作るか</h2>
 <div class="bars">
 <div class="bar"><span>リファレンス</span><i style="width:1.2%"></i><b>0.1W</b></div>
