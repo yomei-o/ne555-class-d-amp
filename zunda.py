@@ -496,7 +496,7 @@ $('dt').addEventListener('input',drawDT);drawDT();
          'MOSFETに任せたら、音量が20倍になるのだ',
          '555はPWMを作る係に専念して、スピーカーを押す仕事はMOSFET 2個とゲートドライバIR2104に任せるのだ。8Ωで約2.2W。その代わり、<b>ブートストラップ</b>と<b>デッドタイム</b>という2つの山を越えないといけないのだ。',
          [('why', 'MOSFETにする理由'), ('boot', 'ブートストラップ'), ('dead', 'デッドタイム'), ('limit', '作る前に')],
-         chain([('音声', 'VR1・C2', False), ('555', 'PWM 220kHz', False), ('IR2104', 'ゲート駆動', True), ('MOSFET×2', 'IRFZ44N', True), ('LC', '33µH・0.47µF', False), ('C6→8Ω', '直流カット', False)],
+         chain([('音声', 'C2・R2', False), ('555', 'PWM 220kHz', False), ('IR2104', 'ゲート駆動', True), ('MOSFET×2', 'IRFZ44N', True), ('LC', '33µH・0.47µF', False), ('C6→8Ω', '直流カット', False)],
                'ハーフブリッジ版の流れ：555のPWMをIR2104で上下のMOSFETに振り分け、LCフィルタと直流カットを通してスピーカーへ', '12V・8Ωで約2.2W（理論値）'),
          body, DT_JS, 'half.html')
 

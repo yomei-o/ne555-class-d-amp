@@ -17,8 +17,8 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <div class="grid">
 <a class="card amp" href="reference.html"><span>リファレンス（参考記事の回路）</span><span class="big">約0.1W</span><small>部品14個・ブレッドボード配置図あり</small><p>NE555の5番ピンに音声を入れ、トランジスタ2個で22Ωを鳴らす。部品は一番少ないが、音は小さく高音がこもる。</p></a>
 <a class="card amp" href="hifi.html"><span>高音質（帰還付き）</span><span class="big">約{simv("hys_p_max", "{:.1f}", "0.3")}W</span><small>部品16個・ブレッドボード配置図あり</small><p>部品を足して、555を自励発振させ帰還をかける。歪みは記事の回路の約1/20で、高音までまっすぐ出る。音量は大きくない。</p></a>
-<a class="card amp" href="half.html"><span>ハーフブリッジ（MOSFET）</span><span class="big">約2W</span><small>部品約23個</small><p>ゲートドライバIR2104とMOSFET 2個。ここから大きな音になる。</p></a>
-<a class="card amp" href="full.html"><span>フルブリッジ（MOSFET・BTL）</span><span class="big">約9W</span><small>部品約35個</small><p>IR2104 2個とMOSFET 4個でスピーカーの両端を駆動。4Ωなら約18W。</p></a>
+<a class="card amp" href="half.html"><span>ハーフブリッジ（MOSFET）</span><span class="big">約2W</span><small>部品約22個</small><p>ゲートドライバIR2104とMOSFET 2個。ここから大きな音になる。</p></a>
+<a class="card amp" href="full.html"><span>フルブリッジ（MOSFET・BTL）</span><span class="big">約9W</span><small>部品約34個</small><p>IR2104 2個とMOSFET 4個でスピーカーの両端を駆動。4Ωなら約18W。</p></a>
 </div>
 <p class="hint">出力は8Ω（リファレンスは22Ω）でのおおよその最大値。高音質版はシミュレーション、MOSFET版は理論値の目安です。</p>
 </section>
@@ -206,7 +206,7 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <div class="kpis">
 <div class="kpi"><span>出力（8Ω）</span><b>2.2W</b><i>理論値</i></div>
 <div class="kpi"><span>出力（4Ω）</span><b>4.5W</b><i>理論値</i></div>
-<div class="kpi"><span>部品数</span><b>約23個</b><i>スピーカーと電源を除く</i></div>
+<div class="kpi"><span>部品数</span><b>約22個</b><i>スピーカーと電源を除く</i></div>
 </div>
 </header>
 <section class="fig">
@@ -233,7 +233,6 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
     ['R1', '抵抗', '6.8kΩ', '1', '発振周波数'],
     ['R2', '抵抗', '10kΩ', '1', '音声入力'],
     ['ゲート抵抗', '抵抗', '10Ω', '2', ''],
-    ['VR1', '可変抵抗', '10kΩ（Aカーブ）', '1', '音量'],
     ['C1', 'C0Gセラミック', '470pF', '1', '発振（約220kHz）'],
     ['C2', '電解', '1µF', '1', '入力の直流カット'],
     ['C3', 'セラミック', '0.1µF', '1', 'U1の電源'],
@@ -267,7 +266,7 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <div class="kpis">
 <div class="kpi"><span>出力（8Ω）</span><b>9W</b><i>理論値</i></div>
 <div class="kpi"><span>出力（4Ω）</span><b>18W</b><i>理論値。フィルタは10µH＋1.5µFに</i></div>
-<div class="kpi"><span>部品数</span><b>約35個</b><i>スピーカーと電源を除く</i></div>
+<div class="kpi"><span>部品数</span><b>約34個</b><i>スピーカーと電源を除く</i></div>
 </div>
 </header>
 <section class="fig">
@@ -286,7 +285,6 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
     ['R1, R2', '抵抗', '6.8kΩ、10kΩ', '各1', '発振と音声入力'],
     ['ゲート抵抗', '抵抗', '10Ω', '4', ''],
     ['Q5周り', '抵抗', '10kΩ、4.7kΩ', '各1', 'ベース抵抗とプルアップ'],
-    ['VR1', '可変抵抗', '10kΩ（Aカーブ）', '1', '音量'],
     ['C1〜C4', '', '470pF（C0G）、1µF、0.1µF、100µF', '各1', 'U1まわり'],
     ['C_B, 1µF', 'セラミック', '1µF 25V', '4', 'ブートストラップとIR2104の電源'],
     ['C_bulk', '電解（低ESR）', '470µF 25V', '1', 'MOSFETのそば'],

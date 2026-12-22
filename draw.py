@@ -89,17 +89,11 @@ def front_end(d):
     d += elm.Capacitor().at((xc, ybot)).down().length(1.8).label('C1\n470pF', loc='bottom')
     gnd(d, d.here)
 
-    # audio in -> VR1 -> C2 -> R2 -> CV
+    # audio in (3.5 mm jack) -> C2 -> R2 -> CV   (no volume pot: set the level at the player)
     d += elm.Resistor().at(ic.CV).left().length(2.6).label('R2\n10kΩ')
     d += elm.Capacitor(polar=True).left().length(2.4).label('C2\n1µF').reverse()
     d += elm.Line().left(1.0)
-    tap = d.here
-    pot = elm.Potentiometer().down().anchor('tap').at(tap).label('VR1 10kΩ\n(音量)', loc='top', ofst=0.3)
-    d += pot
-    gnd(d, pot.end)
-    d += elm.Line().at(pot.start).up(0.6)
-    d += elm.Line().left(2.4)
-    d += elm.Dot(open=True).label('音声入力\n(ライン)', loc='left')
+    d += elm.Dot(open=True).label('音声入力\n(3.5mmジャック)', loc='left')
     return pwm
 
 

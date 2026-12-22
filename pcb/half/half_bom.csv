@@ -19,4 +19,3 @@ R2,10kΩ,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
 "R3, R4",10Ω,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
 U1,TLC555,1,DIP-8_W7.62mm
 U2,IR2104,1,DIP-8_W7.62mm
-VR1,10kΩ A,1,Potentiometer_Alps_RK09K_Single_Vertical
