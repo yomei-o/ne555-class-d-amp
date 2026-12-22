@@ -372,7 +372,7 @@ $('hv').addEventListener('input',drawHys);drawHys();
    <div><span class="big">{s("hys_thd_1v", "{:.2f}")} %</span><br><span class="small">歪み率（1kHz、入力1V）。記事の回路は{s("art_thd_1v", "{:.1f}")}%</span></div>
    <div><span class="big">{s("hys_f20k_db", "{:+.1f}")} dB</span><br><span class="small">20kHzの出力（1kHz比）。記事の回路は{s("art_f20k_db", "{:+.1f}")}dB</span></div>
    <div><span class="big">{s("hys_p_max", "{:.2f}")} W</span><br><span class="small">最大出力（8Ω、歪み率{s("hys_thd_3v", "{:.1f}")}%、入力3V）</span></div>
-   <div><span class="big">17 個</span><br><span class="small">部品数。記事の回路＋3個</span></div>
+   <div><span class="big">16 個</span><br><span class="small">部品数。音量ボリュームは付けず、再生機器の側で調整するのだ</span></div>
   </div>
   <div class="legend"><span style="--c:var(--s1)">高音質版（帰還付き）</span><span style="--c:var(--s3)">記事の改良版（帰還なし）</span><span style="--c:var(--s2)">参考記事の回路</span></div>
   <div class="two">

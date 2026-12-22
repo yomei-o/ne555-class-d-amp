@@ -16,7 +16,7 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <h2>4種類の比較（12V電源）</h2>
 <div class="grid">
 <a class="card amp" href="reference.html"><span>リファレンス（参考記事の回路）</span><span class="big">約0.1W</span><small>部品14個・ブレッドボード配置図あり</small><p>NE555の5番ピンに音声を入れ、トランジスタ2個で22Ωを鳴らす。部品は一番少ないが、音は小さく高音がこもる。</p></a>
-<a class="card amp" href="hifi.html"><span>高音質（帰還付き）</span><span class="big">約{simv("hys_p_max", "{:.1f}", "0.3")}W</span><small>部品17個・ブレッドボード配置図あり</small><p>部品を3個足して、555を自励発振させ帰還をかける。歪みは記事の回路の約1/20で、高音までまっすぐ出る。音量は大きくない。</p></a>
+<a class="card amp" href="hifi.html"><span>高音質（帰還付き）</span><span class="big">約{simv("hys_p_max", "{:.1f}", "0.3")}W</span><small>部品16個・ブレッドボード配置図あり</small><p>部品を足して、555を自励発振させ帰還をかける。歪みは記事の回路の約1/20で、高音までまっすぐ出る。音量は大きくない。</p></a>
 <a class="card amp" href="half.html"><span>ハーフブリッジ（MOSFET）</span><span class="big">約2W</span><small>部品約23個</small><p>ゲートドライバIR2104とMOSFET 2個。ここから大きな音になる。</p></a>
 <a class="card amp" href="full.html"><span>フルブリッジ（MOSFET・BTL）</span><span class="big">約9W</span><small>部品約35個</small><p>IR2104 2個とMOSFET 4個でスピーカーの両端を駆動。4Ωなら約18W。</p></a>
 </div>
@@ -120,13 +120,13 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <header class="pg">
 <div class="tab">高音質</div>
 <h1>帰還付きの高音質版（約{simv("hys_p_max", "{:.1f}", "0.3")}W）</h1>
-<p class="lead">参考記事の回路に部品を3個足しただけの構成です。555の2・6番ピンをまとめた節点に、音声と出力からの帰還を一緒に入れて自励発振させます。デューティが入力に比例し、出力段の誤差も帰還で打ち消すので、歪みが少なくなります。音量は大きくないので、きれいな音で小さく鳴らす用途向けです。</p>
+<p class="lead">参考記事の回路と同じくらいの部品数（16個）です。音量ボリュームは付けず、音量は再生機器の側で調整します。555の2・6番ピンをまとめた節点に、音声と出力からの帰還を一緒に入れて自励発振させます。デューティが入力に比例し、出力段の誤差も帰還で打ち消すので、歪みが少なくなります。音量は大きくないので、きれいな音で小さく鳴らす用途向けです。</p>
 <div class="toc"><a href="#sch">回路図</a><a href="#how">しくみ</a><a href="#sim">シミュレーション</a><a href="#bb">ブレッドボード配置図</a><a href="#parts">部品表</a></div>
 <div class="kpis">
 <div class="kpi"><span>出力（8Ω）</span><b>{simv("hys_p_max", "{:.2f}")}W</b><i>歪み率{simv("hys_thd_3v", "{:.1f}", "1.6")}%（入力3V）</i></div>
 <div class="kpi"><span>歪み率（1kHz）</span><b>{simv("hys_thd_1v", "{:.2f}")}%</b><i>入力1V・{simv("hys_p_1v", "{:.3f}")}W。記事の回路は{simv("art_thd_1v", "{:.1f}")}%</i></div>
 <div class="kpi"><span>20kHzの出力</span><b>{simv("hys_f20k_db", "{:+.1f}")}dB</b><i>1kHzに対して。記事の回路は{simv("art_f20k_db", "{:+.0f}")}dB</i></div>
-<div class="kpi"><span>部品数</span><b>17個</b><i>スピーカーと電源を除く</i></div>
+<div class="kpi"><span>部品数</span><b>16個</b><i>スピーカーと電源を除く</i></div>
 </div>
 </header>
 <section id="sch" class="fig">
@@ -137,7 +137,7 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <section id="how">
 <h2>しくみ：コンデンサに流れ込む電流の釣り合い</h2>
 <ol class="steps">
-<li><b>自励発振</b>：555の2・6番ピンは、2つのしきい値の間で切り替わるヒステリシス付きのコンパレータです。R3でCVを下げて、しきい値を約3.5Vと約7Vにしています。C1の電圧がこの間を往復して、約170kHz（音量を上げると約150kHzまで下がる）で発振します。</li>
+<li><b>自励発振</b>：555の2・6番ピンは、2つのしきい値の間で切り替わるヒステリシス付きのコンパレータです。R3でCVを下げて、しきい値を約3.5Vと約7Vにしています。C1の電圧がこの間を往復して、約170kHz（入力が大きいと約150kHzまで下がる）で発振します。</li>
 <li><b>入力と帰還の釣り合い</b>：C1にはR1（出力から）とR2（音声から）の電流が流れ込みます。平均すると0になるように出力のデューティが決まるので、出力の平均電圧は入力に比例します。ゲインは約0.7倍（反転）です。</li>
 <li><b>帰還の効果</b>：トランジスタの電圧降下や電源の揺れで出力がずれても、その分C1に流れる電流が変わってデューティが補正されます。</li>
 <li><b>復調</b>：L1とC5（遮断周波数 約40kHz）でキャリアを落とし、C6で直流を切ってスピーカーへ。</li>
@@ -168,7 +168,7 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <section id="bb" class="fig">
 <h2>ブレッドボード配置図</h2>
 <figure><div class="paper scroll">{raw("bb_proposal.svg")}</div>
-<figcaption>830穴のブレッドボードを想定。上下のレールとも＋が+12V、－がGND。左端の赤と黒の線で上下のレールをつなぐ。音量ボリュームとスピーカー、電源はボードの外から線でつなぐ。</figcaption></figure>
+<figcaption>830穴のブレッドボードを想定。上下のレールとも＋が+12V、－がGND。左端の赤と黒の線で上下のレールをつなぐ。入力ジャックとスピーカー、電源はボードの外から線でつなぐ。音量ボリュームは付けていないので、音量は再生機器の側で調整する。</figcaption></figure>
 <p class="hint">配置図は回路図とつながりが一致することをスクリプトで確かめています。BD139／BD140は文字の面を手前にして左からE・C・B。</p>
 <h3>部品ごとの穴の位置</h3>
 {placement("bb_proposal")}
@@ -182,7 +182,6 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
     ['R1', '抵抗', '22kΩ', '1', '帰還'],
     ['R2', '抵抗', '47kΩ', '1', '入力'],
     ['R3', '抵抗', '22kΩ', '1', 'CVを下げてしきい値を調整'],
-    ['VR1', '可変抵抗', '10kΩ（Aカーブ）', '1', '音量。ボードの外'],
     ['C1', 'セラミック（C0G）', '150pF', '1', '発振（約170kHz）。温度で値が変わりにくいもの'],
     ['C2', '電解', '1µF 25V', '1', '入力の直流カット。＋をR2側に'],
     ['C3', 'セラミック', '10nF', '1', 'CV（5番ピン）の安定化'],

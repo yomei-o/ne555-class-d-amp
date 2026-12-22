@@ -1,0 +1,16 @@
+﻿記号,値・型番,数,フットプリント
+"C1, C2",1000µF 16V,2,CP_Radial_D10.0mm_P5.00mm
+C3,22nF,1,C_Disc_D5.0mm_W2.5mm_P5.00mm
+C4,220µF 16V,1,CP_Radial_D6.3mm_P2.50mm
+C5,4.7µF (無極性),1,CP_Radial_D5.0mm_P2.00mm
+C6,1µF,1,CP_Radial_D5.0mm_P2.00mm
+J1,DC 12V,1,BarrelJack_Horizontal
+J2,3.5mm,1,Jack_3.5mm_CUI_SJ1-3523N_Horizontal
+J3,SP 22Ω,1,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+Q1,BC547B,1,TO-92_Inline_Wide
+Q2,BC557B,1,TO-92_Inline_Wide
+"R1, R2",2kΩ,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+"R4, R3",20kΩ,2,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+R5,10kΩ,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+R6,20Ω,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+U1,NE555,1,DIP-8_W7.62mm

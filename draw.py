@@ -411,13 +411,7 @@ def hifi():
         d += elm.Resistor().at(n1).left().length(2.6).label('R2\n47kΩ\n(入力)')
         d += elm.Capacitor(polar=True).left().length(2.4).label('C2\n1µF')
         d += elm.Line().left(1.0)
-        tap = d.here
-        pot = elm.Potentiometer().down().anchor('tap').at(tap).label('VR1 10kΩ\n(音量)', loc='top', ofst=0.3)
-        d += pot
-        gnd(d, pot.end)
-        d += elm.Line().at(pot.start).up(0.6)
-        d += elm.Line().left(2.4)
-        d += elm.Dot(open=True).label('音声入力\n(ライン)', loc='left')
+        d += elm.Dot(open=True).label('音声入力\n(3.5mmジャック)', loc='left')
         # push-pull
         xb = ic.OUT[0] + 2.2
         wire(d, ic.OUT, (xb, ic.OUT[1]))

@@ -28,3 +28,13 @@ cp sim/out/results.json sim/out/*_wave.csv sim/
 python charts.py          # グラフと sim/summary.json
 python build.py           # docs/*.html（技術ページ＋ずんだもん解説 zunda_*.html）を生成。GitHub Pages は docs/ を配信
 ```
+
+## 基板（KiCad 10、80×50mm・両面2層・リード部品のみ）
+
+基板ごとのフォルダに、Seeed Fusion 用のガーバーzip、配線図、部品配置図、部品表、KiCadデータがあります。
+
+| 基板 | フォルダ |
+|---|---|
+| 記事の回路 | [pcb/reference](pcb/reference) |
+
+作り方：`pcb/boards.py` に部品の位置と結線、`pcb/mkpcb.py` が KiCad の Python で基板を組み立て、Freerouting で配線してGNDベタを敷きます（`run.bat`、`fab.bat`）。図は `render.py`・`wiring.py`。
