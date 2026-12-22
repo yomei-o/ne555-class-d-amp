@@ -36,5 +36,6 @@ python build.py           # docs/*.html（技術ページ＋ずんだもん解�
 | 基板 | フォルダ |
 |---|---|
 | 記事の回路 | [pcb/reference](pcb/reference) |
+| 高音質版 | [pcb/hifi](pcb/hifi) |
 
 作り方：`pcb/boards.py` に部品の位置と結線、`pcb/mkpcb.py` が KiCad の Python で基板を組み立て、Freerouting で配線してGNDベタを敷きます（`run.bat`、`fab.bat`）。図は `render.py`・`wiring.py`。

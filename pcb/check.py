@@ -14,13 +14,12 @@ for f in b.GetFootprints():
 refs = sorted(cy)
 for i, a in enumerate(refs):
     for c in refs[i + 1:]:
-        sa, sc = cy[a], cy[c]
-        if sa.OutlineCount() and sc.OutlineCount() and sa.Collide(sc.COutline(0)) if hasattr(sa, 'Collide') else False:
-            print('OVERLAP', a, c)
-        else:
-            x = sa.CloneDropTriangulation(); x.BooleanIntersection(sc)
-            if x.OutlineCount() and x.Area() > 0:
-                print('OVERLAP', a, c, round(x.Area() / 1e12, 2), 'mm2')
+        x = pcbnew.SHAPE_POLY_SET(cy[a])
+        x.BooleanIntersection(cy[c])
+        ar = sum(x.Outline(k).Area() for k in range(x.OutlineCount())) / 1e12 if x.OutlineCount() else 0
+        if ar > 0.01:
+            print('OVERLAP', a, c, round(ar, 2), 'mm2')
+print('overlap check done', len(refs), 'parts')
 import os as _o, sys as _s
 _s.stdout.flush()
 _o._exit(0)
