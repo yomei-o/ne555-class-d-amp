@@ -24,6 +24,46 @@ def P(x, y):
     return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
 
 
+
+def place_refs(b):
+    """Put each silkscreen reference where it hits no pad, no other reference and stays on the board.
+    Candidates: body centre, above, below, left, right of the courtyard."""
+    T = pcbnew.ToMM
+    pads = []
+    for f in b.GetFootprints():
+        for p in f.Pads():
+            bb = p.GetBoundingBox()
+            pads.append((T(bb.GetLeft()) - 0.35, T(bb.GetTop()) - 0.35, T(bb.GetRight()) + 0.35, T(bb.GetBottom()) + 0.35))
+    taken = []
+    def hit(r, boxes):
+        return any(r[0] < q[2] and r[2] > q[0] and r[1] < q[3] and r[3] > q[1] for q in boxes)
+    fps = sorted(b.GetFootprints(), key=lambda f: -T(f.GetCourtyard(pcbnew.F_CrtYd).BBox().GetWidth()))
+    for f in fps:
+        t = f.Reference()
+        if not t.IsVisible():
+            continue
+        t.SetTextAngleDegrees(0)
+        bb = f.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        x0, y0, x1, y1 = T(bb.GetLeft()), T(bb.GetTop()), T(bb.GetRight()), T(bb.GetBottom())
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        hw, hh = 0.5 * len(t.GetText()) + 0.2, 0.7
+        cands = [(cx, cy), (cx, y0 - 0.9), (cx, y1 + 0.9), (x0 - hw - 0.3, cy), (x1 + hw + 0.3, cy),
+                 (x0 + hw, y0 - 0.9), (x1 - hw, y0 - 0.9), (x0 + hw, y1 + 0.9), (x1 - hw, y1 + 0.9)]
+        best = None
+        for px, py in cands:
+            r = (px - hw, py - hh, px + hw, py + hh)
+            if r[0] < OX + 0.8 or r[1] < OY + 0.8 or r[2] > OX + W - 0.8 or r[3] > OY + H - 0.8:
+                continue
+            if hit(r, pads) or hit(r, taken):
+                continue
+            best = (px, py, r); break
+        if best is None:
+            px, py = cx, cy; best = (px, py, (px - hw, py - hh, px + hw, py + hh))
+            print('ref crowded:', f.GetReference())
+        t.SetPosition(pcbnew.VECTOR2I(mm(best[0]), mm(best[1])))
+        taken.append(best[2])
+
+
 def build(name, out, route=True):
     spec = BOARDS[name]
     b = pcbnew.BOARD()
@@ -93,6 +133,10 @@ def build(name, out, route=True):
             raise SystemExit(f'{ref}: pads {miss} not in footprint')
         if key == 'MH':
             f.Reference().SetVisible(False)
+
+
+    if spec.get('ref_center'):
+        place_refs(b)
 
     # silkscreen title + connector labels
     def silk(txt, x, y, size=1.2, layer=pcbnew.F_SilkS, bold=True):
