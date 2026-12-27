@@ -13,7 +13,7 @@ NE555でPWMを作るD級アンプ4種類の回路図、ブレッドボード配�
 
 解説ページは、ずんだもんと四国めたんの会話で回路のしくみを説明し、触って動かせる模型（PWM、自励発振、デッドタイム、BTLの出力計算）が付いています。
 
-リファレンス回路は、横30列のブレッドボードの上半分に収める配置図もあります: [reference_30](https://yomei-o.github.io/ne555-class-d-amp/reference_30.html)（`bb30.py` が接続チェックをして生成）
+リファレンス回路は、横30列のブレッドボードの上半分に収める配置図もあります: [reference_30](https://yomei-o.github.io/ne555-class-d-amp/reference_30.html)（`bb30.py` が接続チェックをして生成）。高音質版は [hifi_30](https://yomei-o.github.io/ne555-class-d-amp/hifi_30.html)（`bb30_hifi.py`）
 
 参考: pooq.biz「NE555でd級アンプを作る ‒ 設計・シミュレーション」（2024年1月12日）
 

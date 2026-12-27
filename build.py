@@ -101,5 +101,6 @@ from pages import build_all  # noqa: E402  (page bodies live in pages.py)
 
 build_all(page, svg, raw, placement, parts, simv, SIM)
 import bb30  # noqa: E402,F401  (writes docs/reference_30.html)
+import bb30_hifi  # noqa: E402,F401  (writes docs/hifi_30.html)
 import zunda  # noqa: E402
 print('built', list(dict.fromkeys([p for p, _ in PAGES] + zunda.build(svg, raw, SIM))))

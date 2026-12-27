@@ -171,6 +171,7 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <figure><div class="paper scroll">{raw("bb_proposal.svg")}</div>
 <figcaption>830穴のブレッドボードを想定。上下のレールとも＋が+12V、－がGND。左端の赤と黒の線で上下のレールをつなぐ。入力ジャックとスピーカー、電源はボードの外から線でつなぐ。音量ボリュームは付けていないので、音量は再生機器の側で調整する。</figcaption></figure>
 <p class="hint">配置図は回路図とつながりが一致することをスクリプトで確かめています。BD139／BD140は文字の面を手前にして左からE・C・B。</p>
+<p><a href="hifi_30.html">横30列のブレッドボードの上半分に収める配置（2SC2655／2SA1020）はこちら →</a></p>
 <h3>部品ごとの穴の位置</h3>
 {placement("bb_proposal")}
 </section>
