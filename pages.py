@@ -82,6 +82,7 @@ def build_all(page, svg, raw, placement, parts, simv, SIM):
 <figure><div class="paper scroll">{raw("bb_article.svg")}</div>
 <figcaption>830穴のブレッドボード（横63列）を想定。上のレールは＋が+6V、－がGND（中点）。下のレールは＋がGND（中点）、－が−6V。左端の黒い線で上下のGNDをつなぐ。</figcaption></figure>
 <p class="hint">配置図は回路図とつながりが一致することをスクリプトで確かめています。BC547B／BC557Bは平らな面を手前にして左からC・B・E。2SC1815／2SA1015に替えるときは足の順番がE・C・Bになるので注意してください。</p>
+<p><a href="reference_30.html">横30列のブレッドボードの上半分に収める配置はこちら →</a></p>
 <h3>部品ごとの穴の位置</h3>
 {placement("bb_article")}
 </section>
