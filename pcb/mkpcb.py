@@ -122,6 +122,16 @@ def build(name, out, route=True):
                 f.Remove(g)
         f.Reference().SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
         f.Reference().SetTextThickness(mm(0.15))
+        if key == 'AJACK':                  # PJ-307: 0.8x1.5 mm slots, plus the two switch pins TN / RN
+            for p in list(f.Pads()):
+                if p.GetNumber() in ('T', 'R', 'S'):
+                    wide = p.GetNumber() == 'S'
+                    p.SetSize(pcbnew.VECTOR2I(mm(2.3), mm(1.6)) if wide else pcbnew.VECTOR2I(mm(1.6), mm(2.3)))
+                    p.SetDrillSize(pcbnew.VECTOR2I(mm(1.5), mm(0.8)) if wide else pcbnew.VECTOR2I(mm(0.8), mm(1.5)))
+                if p.GetNumber() in ('T', 'R'):
+                    q = pcbnew.PAD(p); q.SetNumber(p.GetNumber() + 'N')
+                    q.SetFPRelativePosition(pcbnew.VECTOR2I(mm(2.5 if p.GetNumber() == 'T' else -2.5), mm(-5)))
+                    f.Add(q)
         b.Add(f)
         seen = set()
         for p in f.Pads():

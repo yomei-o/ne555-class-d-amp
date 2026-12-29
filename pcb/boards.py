@@ -5,7 +5,7 @@ in board mm, origin at the top-left corner. Pads not listed stay unconnected.
 """
 FP = {
     'DCJACK': ('Connector_BarrelJack', 'BarrelJack_Horizontal'),
-    'AJACK': ('Connector_Audio', 'Jack_3.5mm_CUI_SJ1-3523N_Horizontal'),
+    'AJACK': ('Connector_Audio', 'Jack_3.5mm_CUI_SJ1-3523N_Horizontal'),   # mkpcb.py が PJ-307 用の穴に直す
     'TB2': ('TerminalBlock_Phoenix', 'TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal'),
     'DIP8': ('Package_DIP', 'DIP-8_W7.62mm'),
     'R': ('Resistor_THT', 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'),
@@ -38,7 +38,7 @@ BOARDS['reference'] = {
     'power': ['VP', 'VN', 'GND', 'EM', 'FN', 'SPK'],
     'parts': MH + [
         ('J1', 'DCJACK', 'DC 12V', 14.5, 12.0, 0, {'1': 'VP', '2': 'VN'}),
-        ('J2', 'AJACK', '3.5mm', 6.3, 33.0, 270, {'T': 'AIN', 'S': 'GND'}),
+        ('J2', 'AJACK', 'PJ-307', 6.3, 33.0, 270, {'T': 'AIN', 'S': 'GND', 'RN': 'GND'}),
         ('J3', 'TB2', 'SP 22Ω', 74.2, 22.0, 270, {'1': 'SPK', '2': 'GND'}),
         ('C1', 'CP10', '1000µF 16V', 20.0, 8.0, 0, {'1': 'VP', '2': 'GND'}),
         ('C2', 'CP10', '1000µF 16V', 20.0, 21.0, 0, {'1': 'GND', '2': 'VN'}),
@@ -65,7 +65,7 @@ BOARDS['hifi'] = {
     'power': ['VCC', 'GND', 'E', 'F', 'SPK'],
     'parts': MH + [
         ('J1', 'DCJACK', 'DC 12V', 14.5, 12.0, 0, {'1': 'VCC', '2': 'GND'}),
-        ('J2', 'AJACK', '3.5mm', 6.3, 33.0, 270, {'T': 'AIN', 'S': 'GND'}),
+        ('J2', 'AJACK', 'PJ-307', 6.3, 33.0, 270, {'T': 'AIN', 'S': 'GND', 'TN': 'AIN'}),
         ('J3', 'TB2', 'SP 8Ω', 74.2, 24.0, 270, {'1': 'SPK', '2': 'GND'}),
         ('C7', 'CP10', '470µF 25V', 21.0, 8.0, 0, {'1': 'VCC', '2': 'GND'}),
         ('C4', 'CD', '0.1µF', 30.0, 4.5, 0, {'1': 'VCC', '2': 'GND'}),
@@ -94,7 +94,7 @@ BOARDS['half'] = {
     'power': ['VCC', 'GND', 'SW', 'FO', 'SPK'],
     'parts': MH + [
         ('J1', 'DCJACK', 'DC 12V', 14.5, 12.0, 0, {'1': 'VCC', '2': 'GND'}),
-        ('J2', 'AJACK', '3.5mm', 6.3, 33.0, 270, {'T': 'AIN', 'S': 'GND'}),
+        ('J2', 'AJACK', 'PJ-307', 6.3, 33.0, 270, {'T': 'AIN', 'S': 'GND', 'TN': 'AIN'}),
         ('J3', 'TB2', 'SP 8Ω', 74.2, 22.0, 270, {'1': 'SPK', '2': 'GND'}),
         ('C2', 'CP5', '1µF', 18.0, 30.0, 0, {'1': 'B', '2': 'AIN'}),
         ('R2', 'R', '10kΩ', 23.5, 30.0, 0, {'1': 'B', '2': 'CV'}),
@@ -128,7 +128,7 @@ BOARDS['full'] = {
     'power': ['VCC', 'GND', 'SWA', 'SWB', 'OA', 'OB'],
     'parts': MH + [
         ('J1', 'DCJACK', 'DC 12V', 14.5, 12.0, 0, {'1': 'VCC', '2': 'GND'}),
-        ('J2', 'AJACK', '3.5mm', 6.3, 33.0, 270, {'T': 'AIN', 'S': 'GND'}),
+        ('J2', 'AJACK', 'PJ-307', 6.3, 33.0, 270, {'T': 'AIN', 'S': 'GND', 'TN': 'AIN'}),
         ('J3', 'TB2', 'SP 8Ω', 74.2, 22.0, 270, {'1': 'OA', '2': 'OB'}),
         # front end
         ('C2', 'CP5', '1µF', 2.5, 23.0, 0, {'1': 'B', '2': 'AIN'}),
